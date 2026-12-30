@@ -1,0 +1,34 @@
+PulseBar - live-data and customization pass
+
+Added:
+- Independent one-second clock/date refresh, even when hardware polling is set slower.
+- Appearance controls for background color, 0–100% background transparency, and Solid / Gradient / Glass visual styles.
+- Explicit 12-hour / 24-hour time format and a show-seconds toggle.
+- Controls to show or hide the date and uptime, plus options for mapped network and ready optical drives.
+- Drive cards now include volume label, drive type, filesystem, total/used/free capacity, and per-volume read/write rates when Windows exposes those counters.
+
+Data integrity:
+- No random, demo, seeded, or simulated hardware readings are added.
+- CPU, GPU, RAM, network, process, battery, and storage values are read from Windows APIs / performance counters.
+- Values that Windows or the hardware does not expose are shown as unavailable or sampling instead of being presented as measured zeroes.
+- Graph history skips unavailable readings so it does not draw fake zero-value samples.
+- Temperature, voltage, power, and fan sensors may require LibreHardwareMonitor as described in README.txt.
+
+Validation:
+- Source files were checked for balanced syntax delimiters and the ZIP structure will be verified.
+- This environment does not include the Windows .NET Framework compiler or WinForms runtime; native compilation and hardware runtime testing must be done on Windows 10/11.
+
+Settings window repair:
+- Rebuilt each settings tab with explicit auto-sized rows and a scrollable layout so controls are not collapsed into invisible rows.
+- Added a persistent bottom action row with Apply, Save, and Cancel buttons.
+- Apply updates the running sidebar without writing settings.json; Save applies and persists; Cancel (including the window X) restores the settings that were active when the dialog was opened.
+- Kept the existing settings categories and controls, and made monitor checkboxes toggle on a single click.
+
+Settings and layout refinement:
+- Reworked settings pages into a predictable scrollable row layout so controls remain visible and aligned instead of leaving large blank gaps.
+- Kept Apply, Save and Cancel in a persistent footer at the bottom of the settings window.
+- Added a background transparency slider with Opaque / 50% / Clear quick buttons and a live percentage readout.
+- Made the 12-hour / 24-hour clock choice prominent and added a preview that responds to the selected format and seconds option.
+- Grouped controls under Theme, General, Advanced, Appearance, Monitors, Alerts, Items and Hotkeys; exposed the existing settings fields that were previously difficult to find.
+- Added Expand all / Collapse all actions for monitor sections and kept monitor ordering controls together.
+- Refined the default sidebar section headers to a clean, compact style with title-case labels, a subtle accent marker and consistent dividers. Existing theme colors, bars and graph rendering are retained.
