@@ -1,0 +1,30 @@
+MAS-sidebar release-preparation patch
+
+WHAT THIS PATCH DOES
+1. Fixes the current public repository's build script: its C# files are in the repository root, but the old script searched for src\*.cs.
+2. Builds to dist\MAS-sidebar.exe so the output name is consistent and old EXE files are not silently confused with the new build.
+3. Adds descriptive Windows file properties for MAS-sidebar and MASS LAB GreyMA.
+
+HOW TO APPLY
+1. Extract these files.
+2. Copy "Build and Run.bat" into the repository root, replacing the existing file.
+3. Copy AssemblyInfo.cs into the same repository root beside Sidebar.cs, Settings.cs, Data.cs, etc.
+4. Keep app.manifest in the repository root.
+5. Run the batch file on Windows. The output will be dist\MAS-sidebar.exe.
+6. Test that executable on a clean Windows machine before publishing.
+
+IMPORTANT LIMITATIONS
+- AssemblyCompany changes descriptive Details-tab metadata only. It DOES NOT change the SmartScreen Publisher field.
+- The executable remains unsigned. SmartScreen can continue to say "Unknown publisher" or "unrecognized app".
+- This patch does not bypass, disable, or suppress antivirus products.
+- K7 reported "Suspicious Program" (ID 0709006) and quarantined a file in the screenshot. That result must be reviewed by K7; do not tell users to disable antivirus or restore/run the quarantined file before the vendor review.
+- The Edge "not commonly downloaded" notice is a reputation warning. It may continue even after signing until reputation builds.
+
+BEFORE PUBLIC RELEASE
+- Submit the exact quarantined MAS-sidebar binary to K7 for false-detection analysis using K7's official support process. Include the detection ID and SHA-256 hash. Do not upload samples publicly to GitHub.
+- Obtain a legitimate code-signing certificate or use a trusted distribution channel. The legal publisher shown by Windows comes from the Authenticode signing certificate, not AssemblyCompany or the manifest. Use only the verified legal identity that the certificate issuer validates.
+- Sign each final binary only after the final build, then verify the signature and SHA-256. Do not modify the binary after signing.
+- Remove obsolete or duplicate PulseBar.exe / mas-sidebar.exe binaries from the release assets and publish one clearly named, tested build.
+- Review third-party component licences and your repository licence before changing distribution terms.
+
+This patch is not a malware scan, security certification, Windows runtime test, or code-signing certificate.
